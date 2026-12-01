@@ -4,10 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Saroj Nokia ROMs</title>
+    <meta name="description" content="Unofficial and official custom Android ROMs by Saroj Nokia.">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.5.2/flowbite.min.css" rel="stylesheet">
     <style>
+        html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
         body {
             font-family: 'Inter', sans-serif;
         }
@@ -69,7 +71,7 @@
     <nav class="bg-gradient-to-r from-blue-600 to-indigo-600 p-4 lg:p-6 text-white sticky top-0 z-50 shadow-lg">
         <div class="container mx-auto max-w-7xl flex justify-between items-center">
             <a href="#home" class="flex items-center">
-                <img src="https://via.placeholder.com/150x50?text=Saroj+Nokia+ROMs" alt="Saroj Nokia ROMs Logo" class="h-8 lg:h-10">
+                <span class="text-xl lg:text-2xl font-bold">Saroj Nokia ROMs</span>
             </a>
             <button data-collapse-toggle="navbar-dropdown" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-100 rounded-lg md:hidden hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-100 dark:hover:bg-indigo-700 dark:focus:ring-gray-600" aria-controls="navbar-dropdown" aria-expanded="false">
                 <span class="sr-only">Open main menu</span>
@@ -92,7 +94,7 @@
                                     <a href="#roms" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">Available ROMs</a>
                                 </li>
                                 <li>
-                                    <a href="#" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">Upcoming Releases</a>
+                                    <a href="#roms" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">Upcoming Releases</a>
                                 </li>
                             </ul>
                         </div>
@@ -132,9 +134,8 @@
                 </div>
             </div>
 
-            <div id="romsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-10">
-                <p id="noResults" class="hidden text-center text-gray-400 col-span-full">No ROMs found matching your criteria.</p>
-            </div>
+            <p id="noResults" class="hidden text-center text-gray-400 mb-6">No ROMs found matching your criteria.</p>
+            <div id="romsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-10"></div>
         </div>
     </section>
 
@@ -215,7 +216,7 @@
     </section>
 
     <footer class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-4 lg:py-6 text-center">
-        <p class="text-base lg:text-lg">© 2025 Saroj Nokia ROMs. All rights reserved.</p>
+        <p class="text-base lg:text-lg">© <span id="year">2026</span> Saroj Nokia ROMs. All rights reserved.</p>
     </footer>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.5.2/flowbite.min.js"></script>
@@ -227,7 +228,7 @@
                     "id": "evo-x-sapphire",
                     "name": "Evolution-X - 10.7 | Unofficial",
                     "device": "Xiaomi Redmi Note 13 4G",
-                    "androidVersion": "15 QPR2",
+                    "androidVersion": "Android 15 QPR2",
                     "desc": "A stock Pixel UI based custom ROM for Xiaomi Redmi Note 13 4G with enhanced performance and customization.",
                     "changelogUrl": "https://raw.githubusercontent.com/saroj-nokia/OTA/vic/changelogs/sapphire.txt",
                     "downloadUrl": "https://sourceforge.net/projects/personal-build-custom-rom/files/sapphire/evo-x/EvolutionX-15.0-20250704-sapphire-10.7-Unofficial.zip/download",
@@ -293,6 +294,16 @@
 
             // --- Utility Functions ---
 
+            // Escape user-supplied text before it goes into innerHTML
+            function esc(str) {
+                return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+            }
+
+            // type="url" accepts javascript: links, so only allow http(s)
+            function isHttpUrl(u) {
+                return /^https?:\/\//i.test(u);
+            }
+
             // Function to generate a simple unique ID (for client-side only)
             function generateUniqueId(name) {
                 return name.toLowerCase().replace(/\s+/g, '-') + '-' + Date.now().toString().slice(-5);
@@ -310,23 +321,26 @@
 
                 filteredRoms.forEach(rom => {
                     const card = document.createElement('div');
+                    card.tabIndex = 0;
+                    card.setAttribute('role', 'button');
                     card.classList.add('rom-card', 'bg-gray-800', 'rounded-lg', 'shadow-md', 'dark:bg-gray-800', 'dark:border-gray-700', 'cursor-pointer');
                     card.dataset.id = rom.id; // Store ID for easy lookup
 
                     card.innerHTML = `
                         <div class="p-6 lg:p-8">
-                            <h3 class="text-xl lg:text-2xl font-semibold mb-3 lg:mb-4 text-white">${rom.name}</h3>
-                            <p class="text-gray-300 mb-2 text-base lg:text-lg">${rom.desc}</p>
-                            <p class="text-gray-400 text-sm">Device: ${rom.device}</p>
-                            <p class="text-gray-400 text-sm mb-4">Android: ${rom.androidVersion}</p>
+                            <h3 class="text-xl lg:text-2xl font-semibold mb-3 lg:mb-4 text-white">${esc(rom.name)}</h3>
+                            <p class="text-gray-300 mb-2 text-base lg:text-lg">${esc(rom.desc)}</p>
+                            <p class="text-gray-400 text-sm">Device: ${esc(rom.device)}</p>
+                            <p class="text-gray-400 text-sm mb-4">Android: ${esc(rom.androidVersion)}</p>
                             <span class="text-blue-400 font-semibold hover:underline text-base lg:text-lg">View Details</span>
                         </div>
                     `;
                     romsContainer.appendChild(card);
 
                     // Add event listener to the newly created card
-                    card.addEventListener('click', (e) => {
-                        openRomModal(rom, card);
+                    card.addEventListener('click', () => openRomModal(rom, card));
+                    card.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openRomModal(rom, card); }
                     });
                 });
             }
@@ -387,9 +401,8 @@
             function openRomModal(rom, clickedCard) {
                 // Get ROM card position for animation
                 const rect = clickedCard.getBoundingClientRect();
-                const scrollY = window.scrollY || window.pageYOffset;
-                const startX = rect.left + rect.width / 2 - window.innerWidth / 2;
-                const startY = rect.top + rect.height / 2 + scrollY - window.innerHeight / 2;
+                    const startX = rect.left + rect.width / 2 - window.innerWidth / 2;
+                const startY = rect.top + rect.height / 2 - window.innerHeight / 2;
 
                 // Set modal starting position for animation
                 modalContent.style.setProperty('--start-x', `${startX}px`);
@@ -402,14 +415,14 @@
                 document.getElementById('modalAndroidVersion').textContent = rom.androidVersion;
                 
                 // Set link hrefs, default to '#' if not provided to avoid broken links
-                document.getElementById('modalDownload').href = rom.downloadUrl || '#';
-                document.getElementById('modalSource').href = rom.sourceUrl || '#';
-                document.getElementById('modalDeviceTree').href = rom.deviceTreeUrl || '#';
+                [['modalDownload', rom.downloadUrl], ['modalSource', rom.sourceUrl], ['modalDeviceTree', rom.deviceTreeUrl]].forEach(([id, url]) => {
+                    const a = document.getElementById(id);
+                    const ok = isHttpUrl(url || '');
+                    a.href = ok ? url : '#';
+                    a.classList.toggle('hidden', !ok);
+                });
 
                 // Handle link visibility based on availability
-                document.getElementById('modalDownload').classList.toggle('hidden', !rom.downloadUrl);
-                document.getElementById('modalSource').classList.toggle('hidden', !rom.sourceUrl);
-                document.getElementById('modalDeviceTree').classList.toggle('hidden', !rom.deviceTreeUrl);
 
 
                 // Reset changelog state
@@ -418,7 +431,7 @@
                 changelogError.classList.add('hidden');
                 changelogLoading.classList.add('hidden'); // Hide loading initially
                 isChangelogLoaded = false;
-                romDetailModal.dataset.changelogUrl = rom.changelogUrl;
+                romDetailModal.dataset.changelogUrl = isHttpUrl(rom.changelogUrl || '') ? rom.changelogUrl : '';
 
                 // Show modal
                 romDetailModal.classList.remove('hidden');
@@ -496,6 +509,13 @@
                 }
             });
 
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    romDetailModal.classList.add('hidden');
+                    addRomModal.classList.add('hidden');
+                }
+            });
+
             // --- Add New ROM Modal Logic ---
 
             // Open Add ROM modal
@@ -534,7 +554,12 @@
                     }
                 });
 
+                ['downloadUrl', 'sourceUrl', 'deviceTreeUrl', 'changelogUrl'].forEach(k => {
+                    if (newRom[k] && !isHttpUrl(newRom[k])) isValid = false;
+                });
+
                 if (!isValid) {
+                    addRomError.textContent = 'Please fill in all required fields. URLs must start with http:// or https://.';
                     addRomError.style.display = 'block'; // Show error message
                     return;
                 } else {
@@ -559,6 +584,7 @@
             });
 
             // --- Initial Load ---
+            document.getElementById('year').textContent = new Date().getFullYear();
 
             // Event listeners for search and filters
             romSearch.addEventListener('input', filterRoms);
