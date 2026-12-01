@@ -128,9 +128,7 @@
                     <select id="androidVersionFilter" class="w-full md:w-auto lg:w-1/5 p-3 rounded-lg bg-gray-800 text-gray-100 border border-gray-700 focus:outline-none focus:border-blue-500">
                         <option value="">All Android Versions</option>
                     </select>
-                    <button id="addRomBtn" class="w-full md:w-auto px-6 py-3 bg-blue-600 hover:bg-blue-700 rounded-lg text-white font-semibold transition-colors whitespace-nowrap">
-                        Add New ROM
-                    </button>
+                    
                 </div>
             </div>
 
@@ -161,53 +159,7 @@
         </div>
     </div>
 
-    <div id="addRomModal" class="fixed inset-0 bg-black bg-opacity-50 modal-overlay hidden flex items-center justify-center z-50">
-        <div class="glassmorphism rounded-xl p-6 lg:p-10 max-w-lg lg:max-w-3xl w-full mx-4 modal-content relative">
-            <button id="closeAddRomModal" class="absolute top-2 right-2 text-gray-300 hover:text-gray-100 text-xl lg:text-2xl" aria-label="Close add ROM modal">×</button>
-            <h2 class="text-2xl lg:text-3xl font-bold mb-4 lg:mb-6">Add New ROM</h2>
-            <p class="text-red-400 mb-4" id="addRomError" style="display: none;">Please fill in all required fields.</p>
-
-            <form id="addRomForm" class="space-y-4">
-                <div>
-                    <label for="newRomName" class="block text-gray-300 text-sm font-bold mb-2">ROM Name *</label>
-                    <input type="text" id="newRomName" name="name" required class="w-full p-3 rounded-lg bg-gray-800 text-gray-100 border border-gray-700 focus:outline-none focus:border-blue-500">
-                </div>
-                <div>
-                    <label for="newRomDevice" class="block text-gray-300 text-sm font-bold mb-2">Device *</label>
-                    <input type="text" id="newRomDevice" name="device" required class="w-full p-3 rounded-lg bg-gray-800 text-gray-100 border border-gray-700 focus:outline-none focus:border-blue-500">
-                </div>
-                <div>
-                    <label for="newRomAndroidVersion" class="block text-gray-300 text-sm font-bold mb-2">Android Version *</label>
-                    <input type="text" id="newRomAndroidVersion" name="androidVersion" required class="w-full p-3 rounded-lg bg-gray-800 text-gray-100 border border-gray-700 focus:outline-none focus:border-blue-500">
-                </div>
-                <div>
-                    <label for="newRomDesc" class="block text-gray-300 text-sm font-bold mb-2">Description *</label>
-                    <textarea id="newRomDesc" name="desc" required rows="3" class="w-full p-3 rounded-lg bg-gray-800 text-gray-100 border border-gray-700 focus:outline-none focus:border-blue-500"></textarea>
-                </div>
-                <div>
-                    <label for="newRomChangelogUrl" class="block text-gray-300 text-sm font-bold mb-2">Changelog URL</label>
-                    <input type="url" id="newRomChangelogUrl" name="changelogUrl" class="w-full p-3 rounded-lg bg-gray-800 text-gray-100 border border-gray-700 focus:outline-none focus:border-blue-500">
-                </div>
-                <div>
-                    <label for="newRomDownloadUrl" class="block text-gray-300 text-sm font-bold mb-2">Download URL *</label>
-                    <input type="url" id="newRomDownloadUrl" name="downloadUrl" required class="w-full p-3 rounded-lg bg-gray-800 text-gray-100 border border-gray-700 focus:outline-none focus:border-blue-500">
-                </div>
-                <div>
-                    <label for="newRomSourceUrl" class="block text-gray-300 text-sm font-bold mb-2">Source URL</label>
-                    <input type="url" id="newRomSourceUrl" name="sourceUrl" class="w-full p-3 rounded-lg bg-gray-800 text-gray-100 border border-gray-700 focus:outline-none focus:border-blue-500">
-                </div>
-                <div>
-                    <label for="newRomDeviceTreeUrl" class="block text-gray-300 text-sm font-bold mb-2">Device Tree URL</label>
-                    <input type="url" id="newRomDeviceTreeUrl" name="deviceTreeUrl" class="w-full p-3 rounded-lg bg-gray-800 text-gray-100 border border-gray-700 focus:outline-none focus:border-blue-500">
-                </div>
-                <button type="submit" class="w-full px-6 py-3 bg-blue-600 hover:bg-blue-700 rounded-lg text-white font-semibold transition-colors">
-                    Add ROM
-                </button>
-            </form>
-        </div>
-    </div>
-
-    <section id="contact" class="bg-gray-800 py-16 lg:py-24">
+        <section id="contact" class="bg-gray-800 py-16 lg:py-24">
         <div class="container mx-auto max-w-5xl px-4 lg:px-8 text-center">
             <h2 class="text-3xl lg:text-5xl font-bold mb-4 lg:mb-6">Get in Touch</h2>
             <p class="text-lg lg:text-2xl mb-6 lg:mb-8 max-w-3xl mx-auto">Have questions or need support? Reach out to us!</p>
@@ -223,42 +175,7 @@
     <script>
         // Encapsulate all JavaScript in an IIFE to prevent global variable pollution
         (function() {
-            let romsData = [ // Changed to `let` so we can modify it
-                {
-                    "id": "evo-x-sapphire",
-                    "name": "Evolution-X - 10.7 | Unofficial",
-                    "device": "Xiaomi Redmi Note 13 4G",
-                    "androidVersion": "Android 15 QPR2",
-                    "desc": "A stock Pixel UI based custom ROM for Xiaomi Redmi Note 13 4G with enhanced performance and customization.",
-                    "changelogUrl": "https://raw.githubusercontent.com/saroj-nokia/OTA/vic/changelogs/sapphire.txt",
-                    "downloadUrl": "https://sourceforge.net/projects/personal-build-custom-rom/files/sapphire/evo-x/EvolutionX-15.0-20250704-sapphire-10.7-Unofficial.zip/download",
-                    "sourceUrl": "https://github.com/Evolution-X",
-                    "deviceTreeUrl": "https://github.com/saroj-nokia/device_xiaomi_sapphire"
-                },
-                {
-                    "id": "lineageos-marble",
-                    "name": "LineageOS 21 | Unofficial",
-                    "device": "Xiaomi 13 Lite",
-                    "androidVersion": "Android 14",
-                    "desc": "A clean, bloat-free experience with essential features, based on LineageOS for Xiaomi 13 Lite.",
-                    "changelogUrl": "https://raw.githubusercontent.com/saroj-nokia/OTA/vic/changelogs/marble.txt",
-                    "downloadUrl": "https://sourceforge.net/projects/personal-build-custom-rom/files/marble/lineage/lineage-21.0-20250620-UNOFFICIAL-marble.zip/download",
-                    "sourceUrl": "https://github.com/LineageOS",
-                    "deviceTreeUrl": "https://github.com/saroj-nokia/device_xiaomi_marble"
-                },
-                {
-                    "id": "pixelos-fog",
-                    "name": "PixelOS | Official",
-                    "device": "Xiaomi Poco X5 5G",
-                    "androidVersion": "Android 13",
-                    "desc": "Experience pure Pixel UI with stable performance and timely updates for Poco X5 5G.",
-                    "changelogUrl": "https://raw.githubusercontent.com/saroj-nokia/OTA/vic/changelogs/fog.txt",
-                    "downloadUrl": "https://sourceforge.net/projects/personal-build-custom-rom/files/fog/pixelos/PixelOS_fog-13.0-20250615-OFFICIAL.zip/download",
-                    "sourceUrl": "https://github.com/PixelOS-AOSP",
-                    "deviceTreeUrl": "https://github.com/saroj-nokia/device_xiaomi_fog"
-                }
-                // Add more ROM objects here
-            ];
+            let romsData = [];
 
             // DOM Elements for existing ROM display and detail modal
             const romsContainer = document.getElementById('romsContainer');
@@ -276,12 +193,6 @@
             const changelogLoading = document.getElementById('changelogLoading');
             const changelogError = document.getElementById('changelogError');
 
-            // DOM Elements for Add New ROM feature
-            const addRomBtn = document.getElementById('addRomBtn');
-            const addRomModal = document.getElementById('addRomModal');
-            const closeAddRomModalBtn = document.getElementById('closeAddRomModal');
-            const addRomForm = document.getElementById('addRomForm');
-            const addRomError = document.getElementById('addRomError');
 
             const fallbackChangelog = [
                 'Initial release',
@@ -302,11 +213,6 @@
             // type="url" accepts javascript: links, so only allow http(s)
             function isHttpUrl(u) {
                 return /^https?:\/\//i.test(u);
-            }
-
-            // Function to generate a simple unique ID (for client-side only)
-            function generateUniqueId(name) {
-                return name.toLowerCase().replace(/\s+/g, '-') + '-' + Date.now().toString().slice(-5);
             }
 
             // Function to render ROM cards
@@ -512,76 +418,9 @@
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') {
                     romDetailModal.classList.add('hidden');
-                    addRomModal.classList.add('hidden');
                 }
             });
 
-            // --- Add New ROM Modal Logic ---
-
-            // Open Add ROM modal
-            addRomBtn.addEventListener('click', () => {
-                addRomModal.classList.remove('hidden');
-                addRomForm.reset(); // Clear form fields
-                addRomError.style.display = 'none'; // Hide error message
-            });
-
-            // Close Add ROM modal
-            closeAddRomModalBtn.addEventListener('click', () => {
-                addRomModal.classList.add('hidden');
-            });
-
-            addRomModal.addEventListener('click', (e) => {
-                if (e.target === addRomModal) {
-                    addRomModal.classList.add('hidden');
-                }
-            });
-
-            // Handle Add ROM form submission
-            addRomForm.addEventListener('submit', (e) => {
-                e.preventDefault(); // Prevent default form submission
-
-                const formData = new FormData(addRomForm);
-                const newRom = {};
-                let isValid = true;
-
-                // Iterate over form fields and assign to newRom object
-                // Also perform basic validation for required fields
-                const requiredFields = ['name', 'device', 'androidVersion', 'desc', 'downloadUrl'];
-                formData.forEach((value, key) => {
-                    newRom[key] = value.trim();
-                    if (requiredFields.includes(key) && !value.trim()) {
-                        isValid = false;
-                    }
-                });
-
-                ['downloadUrl', 'sourceUrl', 'deviceTreeUrl', 'changelogUrl'].forEach(k => {
-                    if (newRom[k] && !isHttpUrl(newRom[k])) isValid = false;
-                });
-
-                if (!isValid) {
-                    addRomError.textContent = 'Please fill in all required fields. URLs must start with http:// or https://.';
-                    addRomError.style.display = 'block'; // Show error message
-                    return;
-                } else {
-                    addRomError.style.display = 'none'; // Hide error message
-                }
-
-                // Generate a unique ID for the new ROM
-                newRom.id = generateUniqueId(newRom.name);
-
-                // Add the new ROM to our local data array
-                romsData.push(newRom);
-
-                // Re-render ROM cards and update filters
-                populateFilters(); // Re-populate filters with new device/version
-                filterRoms();      // Re-render cards with current filters
-
-                // Close the modal
-                addRomModal.classList.add('hidden');
-
-                // Alert user (optional, can be replaced by a toast notification)
-                alert('ROM added successfully! (Note: This is client-side only and will disappear on refresh.)');
-            });
 
             // --- Initial Load ---
             document.getElementById('year').textContent = new Date().getFullYear();
@@ -591,11 +430,15 @@
             deviceFilter.addEventListener('change', filterRoms);
             androidVersionFilter.addEventListener('change', filterRoms);
 
-            // Initial render on page load
-            document.addEventListener('DOMContentLoaded', () => {
-                populateFilters();
-                renderRomCards(romsData);
-            });
+            // Load ROMs from roms.json (edit that file, not this page, to add ROMs)
+            fetch('roms.json')
+                .then(res => { if (!res.ok) throw new Error(res.statusText); return res.json(); })
+                .then(data => { romsData = data; populateFilters(); renderRomCards(romsData); })
+                .catch(err => {
+                    console.error('Could not load roms.json:', err);
+                    noResultsMessage.textContent = 'Could not load the ROM list. Please try again later.';
+                    noResultsMessage.classList.remove('hidden');
+                });
         })(); // End of IIFE
     </script>
 </body>

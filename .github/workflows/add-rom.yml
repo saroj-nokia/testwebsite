@@ -1,0 +1,62 @@
+name: Add ROM
+
+# Run from the repo's Actions tab ("Run workflow"). Only people with write access can run it.
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "ROM name, e.g. LineageOS 22.2 | Unofficial"
+        required: true
+      device:
+        description: "Device, e.g. Xiaomi Redmi Note 13 4G"
+        required: true
+      android_version:
+        description: "Android version, e.g. Android 15"
+        required: true
+      description:
+        description: "Short description"
+        required: true
+      download_url:
+        description: "Download link (https://...)"
+        required: true
+      changelog_url:
+        description: "Link to a raw .txt changelog (optional)"
+        required: false
+      source_url:
+        description: "ROM source link (optional)"
+        required: false
+      device_tree_url:
+        description: "Device tree link (optional)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency: add-rom
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add ROM to roms.json
+        # Inputs go through env vars (never inline in the script) so they can't inject commands.
+        env:
+          ROM_NAME: ${{ inputs.name }}
+          ROM_DEVICE: ${{ inputs.device }}
+          ROM_ANDROID: ${{ inputs.android_version }}
+          ROM_DESC: ${{ inputs.description }}
+          ROM_DOWNLOAD: ${{ inputs.download_url }}
+          ROM_CHANGELOG: ${{ inputs.changelog_url }}
+          ROM_SOURCE: ${{ inputs.source_url }}
+          ROM_DEVICETREE: ${{ inputs.device_tree_url }}
+        run: python3 .github/scripts/add_rom.py
+      - name: Commit
+        env:
+          ROM_NAME: ${{ inputs.name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add roms.json
+          git commit -m "Add ROM: $ROM_NAME"
+          git push

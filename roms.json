@@ -1,0 +1,35 @@
+[
+  {
+    "id": "evo-x-sapphire",
+    "name": "Evolution-X - 10.7 | Unofficial",
+    "device": "Xiaomi Redmi Note 13 4G",
+    "androidVersion": "Android 15 QPR2",
+    "desc": "A stock Pixel UI based custom ROM for Xiaomi Redmi Note 13 4G with enhanced performance and customization.",
+    "changelogUrl": "https://raw.githubusercontent.com/saroj-nokia/OTA/vic/changelogs/sapphire.txt",
+    "downloadUrl": "https://sourceforge.net/projects/personal-build-custom-rom/files/sapphire/evo-x/EvolutionX-15.0-20250704-sapphire-10.7-Unofficial.zip/download",
+    "sourceUrl": "https://github.com/Evolution-X",
+    "deviceTreeUrl": "https://github.com/saroj-nokia/device_xiaomi_sapphire"
+  },
+  {
+    "id": "lineageos-marble",
+    "name": "LineageOS 21 | Unofficial",
+    "device": "Xiaomi 13 Lite",
+    "androidVersion": "Android 14",
+    "desc": "A clean, bloat-free experience with essential features, based on LineageOS for Xiaomi 13 Lite.",
+    "changelogUrl": "https://raw.githubusercontent.com/saroj-nokia/OTA/vic/changelogs/marble.txt",
+    "downloadUrl": "https://sourceforge.net/projects/personal-build-custom-rom/files/marble/lineage/lineage-21.0-20250620-UNOFFICIAL-marble.zip/download",
+    "sourceUrl": "https://github.com/LineageOS",
+    "deviceTreeUrl": "https://github.com/saroj-nokia/device_xiaomi_marble"
+  },
+  {
+    "id": "pixelos-fog",
+    "name": "PixelOS | Official",
+    "device": "Xiaomi Poco X5 5G",
+    "androidVersion": "Android 13",
+    "desc": "Experience pure Pixel UI with stable performance and timely updates for Poco X5 5G.",
+    "changelogUrl": "https://raw.githubusercontent.com/saroj-nokia/OTA/vic/changelogs/fog.txt",
+    "downloadUrl": "https://sourceforge.net/projects/personal-build-custom-rom/files/fog/pixelos/PixelOS_fog-13.0-20250615-OFFICIAL.zip/download",
+    "sourceUrl": "https://github.com/PixelOS-AOSP",
+    "deviceTreeUrl": "https://github.com/saroj-nokia/device_xiaomi_fog"
+  }
+]
