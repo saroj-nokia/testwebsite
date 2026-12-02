@@ -22,6 +22,8 @@ def build(env, existing):
             raise ValueError(f"'{key}' is required")
         if key.endswith("Url") and val and not re.match(r"https?://\S+$", val, re.I):
             raise ValueError(f"'{key}' must start with http:// or https:// and have no spaces")
+        if key == "changelogUrl" and val and not val.lower().startswith("https://raw.githubusercontent.com/"):
+            raise ValueError("'changelogUrl' must be a https://raw.githubusercontent.com/... link (the site only allows that host)")
         if val:
             rom[key] = val
     slug = re.sub(r"[^a-z0-9]+", "-", f"{rom['name']} {rom['device']}".lower()).strip("-")

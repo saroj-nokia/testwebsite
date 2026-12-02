@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    :focus-visible { outline: 2px solid theme('colors.indigo.400'); outline-offset: 2px; }
+}
+
+@layer components {
+    .btn-primary {
+        @apply inline-flex items-center justify-center rounded-full bg-indigo-500 px-6 py-3 font-semibold text-white shadow-lg shadow-indigo-950/50 transition hover:-translate-y-0.5 hover:bg-indigo-400;
+    }
+    .btn-ghost {
+        @apply inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-6 py-3 font-semibold text-slate-100 transition hover:-translate-y-0.5 hover:bg-white/10;
+    }
+    .field {
+        @apply w-full rounded-xl border border-white/10 bg-slate-900 p-3 text-slate-100 placeholder-slate-500 focus:border-indigo-400 focus:outline-none;
+    }
+    .glass {
+        background: rgb(15 23 42 / 0.9);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgb(255 255 255 / 0.1);
+    }
+    .hero {
+        background:
+            radial-gradient(60rem 30rem at 50% -10%, rgb(99 102 241 / 0.35), transparent),
+            radial-gradient(40rem 25rem at 90% 20%, rgb(14 165 233 / 0.2), transparent);
+    }
+}
+
+@keyframes pop {
+    from { opacity: 0; transform: scale(0.96) translateY(8px); }
+    to { opacity: 1; transform: none; }
+}
+.modal-panel { animation: pop 0.25s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+}

@@ -18,7 +18,7 @@ Only people with **write access** to this repo can change ROMs.
    | Android version | yes | `Android 15` |
    | Description | yes | `Clean, bloat-free build.` |
    | Download link | yes | `https://sourceforge.net/...` |
-   | Changelog link | no | link to a raw `.txt` file |
+   | Changelog link | no | a raw `.txt` file on GitHub: must start with `https://raw.githubusercontent.com/` |
    | Source link | no | `https://github.com/LineageOS` |
    | Device tree link | no | `https://github.com/you/device_xiaomi_sapphire` |
 
@@ -55,6 +55,7 @@ Use this to **edit** or **remove** a ROM, or to add one without the form.
    - Keep every `"` quote and `{ }` bracket in place.
    - `id` must be unique.
    - Links should start with `https://`. Anything else is hidden on the site.
+   - `changelogUrl` must be on `raw.githubusercontent.com`. The site's security policy blocks other hosts, so the changelog would fail to load.
    - `changelogUrl`, `sourceUrl` and `deviceTreeUrl` are optional; delete the line to skip it.
 4. Click **Commit changes**.
 
@@ -75,6 +76,21 @@ python3 -m http.server 8000
 ```
 
 Then open <http://localhost:8000>.
+
+## Changing the design
+
+The look is in `index.html`, `app.js` and `input.css`. `styles.css` is **generated** from them, so never edit it by hand. When you push a change to those files, the **Build CSS** workflow rebuilds `styles.css` automatically (refresh a minute later to see it).
+
+To rebuild it yourself: `npx tailwindcss@3.4.17 -c tailwind.config.js -i input.css -o styles.css --minify`
+
+## Security
+
+- **Content Security Policy** (the `<meta http-equiv="Content-Security-Policy">` tag in `index.html`): only scripts from this site can run. Third-party scripts, inline scripts and `eval` are blocked, so injected code can't execute. Allowed outside hosts: Google Fonts (styles/fonts) and `raw.githubusercontent.com` (changelog text).
+- **No third-party JavaScript:** Tailwind is compiled into `styles.css` and the menu is plain JS, so there is no CDN script that could be tampered with.
+- **No `innerHTML`:** ROM text is only ever inserted as plain text, and only `http(s)` links are used.
+- **Locked-down editing:** ROMs change only through commits, and only people with write access can commit or run the Add ROM form.
+- **Known limit:** GitHub Pages can't send HTTP security headers, so protection against the page being embedded in another site (clickjacking) isn't possible there. Moving to Cloudflare Pages or Netlify would allow it. Fonts come from Google, so Google can see visitors' IPs; remove the two Google Fonts lines in `index.html` to avoid that.
+- **Account safety matters most:** turn on two-factor authentication for your GitHub account, since anyone who gets in can change the download links.
 
 ## Why it works this way
 

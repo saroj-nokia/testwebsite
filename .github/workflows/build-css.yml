@@ -1,0 +1,26 @@
+name: Build CSS
+
+# styles.css is generated from input.css + the classes used in index.html/app.js.
+# This rebuilds it whenever those change, so you never run the build by hand.
+on:
+  push:
+    branches: [main]
+    paths: [index.html, app.js, input.css, tailwind.config.js]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npx --yes tailwindcss@3.4.17 -c tailwind.config.js -i input.css -o styles.css --minify
+      - name: Commit if changed
+        run: |
+          git diff --quiet styles.css && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add styles.css
+          git commit -m "Rebuild styles.css"
+          git push

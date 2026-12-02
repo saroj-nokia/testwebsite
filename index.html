@@ -1,445 +1,113 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Saroj Nokia ROMs</title>
+    <!-- Only our own files + Google Fonts may load; GitHub raw is allowed for changelog text. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <meta name="referrer" content="no-referrer">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#020617">
     <meta name="description" content="Unofficial and official custom Android ROMs by Saroj Nokia.">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.5.2/flowbite.min.css" rel="stylesheet">
-    <style>
-        html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-        body {
-            font-family: 'Inter', sans-serif;
-        }
-        .modal-overlay {
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-        }
-        .glassmorphism {
-            background: rgba(0, 0, 0, 0.3);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        .rom-card {
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            animation: slideIn 0.5s ease-out forwards; /* Apply slide-in animation */
-        }
-        .rom-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.3);
-        }
-        .modal-content {
-            animation: openFromCard 0.4s ease-out forwards;
-            max-height: 80vh;
-            overflow-y: auto;
-            scrollbar-width: thin;
-            scrollbar-color: rgba(255, 255, 255, 0.3) rgba(0, 0, 0, 0.5);
-        }
-        .modal-content::-webkit-scrollbar {
-            width: 8px;
-        }
-        .modal-content::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, 0.5);
-        }
-        .modal-content::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.3);
-            border-radius: 4px;
-        }
-        .changelog-container {
-            transition: opacity 0.3s ease;
-        }
-        @keyframes openFromCard {
-            from {
-                transform: scale(0.2) translate(var(--start-x), var(--start-y));
-                opacity: 0;
-            }
-            to {
-                transform: scale(1) translate(0, 0);
-                opacity: 1;
-            }
-        }
-        @keyframes slideIn {
-            from { transform: translateY(20px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-    </style>
+    <title>Saroj Nokia ROMs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
 </head>
-<body class="bg-gray-900 text-gray-100 transition-colors duration-300">
-    <nav class="bg-gradient-to-r from-blue-600 to-indigo-600 p-4 lg:p-6 text-white sticky top-0 z-50 shadow-lg">
-        <div class="container mx-auto max-w-7xl flex justify-between items-center">
-            <a href="#home" class="flex items-center">
-                <span class="text-xl lg:text-2xl font-bold">Saroj Nokia ROMs</span>
+<body class="bg-slate-950 text-slate-100 antialiased">
+    <a href="#roms" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-indigo-500 focus:px-4 focus:py-2">Skip to ROMs</a>
+
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-slate-950/80 backdrop-blur">
+        <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 lg:px-8" aria-label="Main">
+            <a href="#home" class="text-lg font-bold tracking-tight lg:text-xl">
+                <span class="bg-gradient-to-r from-sky-400 to-violet-400 bg-clip-text text-transparent">Saroj Nokia</span> ROMs
             </a>
-            <button data-collapse-toggle="navbar-dropdown" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-100 rounded-lg md:hidden hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-100 dark:hover:bg-indigo-700 dark:focus:ring-gray-600" aria-controls="navbar-dropdown" aria-expanded="false">
-                <span class="sr-only">Open main menu</span>
-                <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 14">
-                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1h15M1 7h15M1 13h15"/>
-                </svg>
+            <button id="menuBtn" type="button" class="rounded-lg p-2 text-slate-300 hover:bg-white/10 md:hidden" aria-controls="menu" aria-expanded="false" aria-label="Toggle menu">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
             </button>
-            <div class="hidden w-full md:block md:w-auto" id="navbar-dropdown">
-                <ul class="flex flex-col font-medium p-4 md:p-0 mt-4 border border-gray-100 rounded-lg bg-indigo-600 md:bg-transparent md:flex-row md:space-x-8 md:mt-0 md:border-0 dark:bg-indigo-600 dark:border-gray-700">
-                    <li>
-                        <a href="#home" class="block py-2 px-3 text-white bg-blue-700 rounded md:bg-transparent md:text-white md:p-0 dark:text-white md:dark:text-white hover:underline" aria-current="page">Home</a>
-                    </li>
-                    <li>
-                        <button id="dropdownNavbarLink" data-dropdown-toggle="dropdownNavbar" class="flex items-center justify-between w-full py-2 px-3 text-white rounded hover:bg-indigo-700 md:hover:bg-transparent md:border-0 md:hover:text-gray-200 md:p-0 md:w-auto dark:text-white md:dark:hover:text-gray-200 dark:hover:bg-indigo-700 dark:hover:text-white md:dark:hover:bg-transparent">ROMs <svg class="w-2.5 h-2.5 ms-2.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
-                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/>
-                            </svg></button>
-                        <div id="dropdownNavbar" class="z-10 hidden font-normal bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700 dark:divide-gray-600">
-                            <ul class="py-2 text-sm text-gray-700 dark:text-gray-400" aria-labelledby="dropdownNavbarLink">
-                                <li>
-                                    <a href="#roms" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">Available ROMs</a>
-                                </li>
-                                <li>
-                                    <a href="#roms" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">Upcoming Releases</a>
-                                </li>
-                            </ul>
-                        </div>
-                    </li>
-                    <li>
-                        <a href="#contact" class="block py-2 px-3 text-white rounded hover:bg-indigo-700 md:hover:bg-transparent md:border-0 md:hover:text-gray-200 md:p-0 dark:text-white md:dark:hover:text-gray-200 dark:hover:bg-indigo-700 dark:hover:text-white md:dark:hover:bg-transparent">Contact</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
+            <ul id="menu" class="absolute inset-x-0 top-full hidden border-b border-white/10 bg-slate-950 p-4 md:static md:flex md:gap-8 md:border-0 md:bg-transparent md:p-0">
+                <li><a href="#home" class="block rounded-lg px-3 py-2 text-slate-300 hover:text-white md:p-0">Home</a></li>
+                <li><a href="#roms" class="block rounded-lg px-3 py-2 text-slate-300 hover:text-white md:p-0">ROMs</a></li>
+                <li><a href="#contact" class="block rounded-lg px-3 py-2 text-slate-300 hover:text-white md:p-0">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
 
-    <section id="home" class="bg-gradient-to-b from-blue-500 to-indigo-500 text-white py-20 lg:py-48 text-center">
-        <div class="container mx-auto max-w-5xl px-4 lg:px-8">
-            <h2 class="text-4xl lg:text-6xl font-bold mb-4 lg:mb-6">Welcome to Saroj Nokia ROMs</h2>
-            <p class="text-lg lg:text-2xl mb-6 lg:mb-8 max-w-3xl lg:max-w-4xl mx-auto">Explore our collection of custom Android ROMs built for performance and customization.</p>
-            <a href="#roms" class="bg-white text-blue-600 px-6 lg:px-8 py-3 lg:py-4 rounded-full font-semibold text-base lg:text-lg hover:bg-gray-200 transform hover:scale-105 transition-transform">View ROMs</a>
-        </div>
-    </section>
-
-    <section id="roms" class="py-16 lg:py-32">
-        <div class="container mx-auto max-w-7xl px-4 lg:px-8">
-            <h2 class="text-3xl lg:text-5xl font-bold text-center mb-8 lg:mb-12">Available ROMs</h2>
-            
-            <div class="mb-8 flex flex-col md:flex-row gap-4 items-center justify-between">
-                <input type="text" id="romSearch" placeholder="Search ROMs..." class="w-full md:w-1/2 lg:w-2/5 p-3 rounded-lg bg-gray-800 text-gray-100 border border-gray-700 focus:outline-none focus:border-blue-500">
-                <div class="flex flex-col md:flex-row gap-4 w-full md:w-auto lg:w-auto flex-grow justify-end">
-                    <select id="deviceFilter" class="w-full md:w-auto lg:w-1/5 p-3 rounded-lg bg-gray-800 text-gray-100 border border-gray-700 focus:outline-none focus:border-blue-500">
-                        <option value="">All Devices</option>
-                    </select>
-                    <select id="androidVersionFilter" class="w-full md:w-auto lg:w-1/5 p-3 rounded-lg bg-gray-800 text-gray-100 border border-gray-700 focus:outline-none focus:border-blue-500">
-                        <option value="">All Android Versions</option>
-                    </select>
-                    
+    <main>
+        <section id="home" class="hero px-4 py-24 text-center lg:py-40">
+            <div class="mx-auto max-w-4xl">
+                <p id="stats" class="mb-6 inline-block rounded-full border border-white/15 bg-white/5 px-4 py-1 text-sm text-slate-300">Custom Android ROMs</p>
+                <h1 class="mb-6 text-4xl font-extrabold tracking-tight lg:text-6xl">
+                    Custom Android ROMs,<br>
+                    <span class="bg-gradient-to-r from-sky-400 via-indigo-400 to-violet-400 bg-clip-text text-transparent">built for performance</span>
+                </h1>
+                <p class="mx-auto mb-10 max-w-2xl text-lg text-slate-300 lg:text-xl">Explore a collection of custom ROMs focused on speed, stability and customization.</p>
+                <div class="flex flex-col items-center justify-center gap-3 sm:flex-row">
+                    <a href="#roms" class="btn-primary">View ROMs</a>
+                    <a href="https://t.me/personalbuildchat" class="btn-ghost" target="_blank" rel="noopener noreferrer">Join Telegram</a>
                 </div>
             </div>
+        </section>
 
-            <p id="noResults" class="hidden text-center text-gray-400 mb-6">No ROMs found matching your criteria.</p>
-            <div id="romsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-10"></div>
-        </div>
-    </section>
+        <section id="roms" class="mx-auto max-w-7xl px-4 py-16 lg:px-8 lg:py-24">
+            <h2 class="mb-8 text-center text-3xl font-bold lg:mb-12 lg:text-5xl">Available ROMs</h2>
 
-    <div id="romModal" class="fixed inset-0 bg-black bg-opacity-50 modal-overlay hidden flex items-center justify-center z-50">
-        <div class="glassmorphism rounded-xl p-6 lg:p-10 max-w-lg lg:max-w-3xl w-full mx-4 modal-content relative">
-            <button id="closeModal" class="absolute top-2 right-2 text-gray-300 hover:text-gray-100 text-xl lg:text-2xl" aria-label="Close modal">×</button>
-            <h2 id="modalRomName" class="text-2xl lg:text-3xl font-bold mb-4 lg:mb-6"></h2>
-            <p id="modalRomDesc" class="text-gray-300 mb-4 lg:mb-6 text-base lg:text-lg"></p>
-            <p class="text-gray-400 mb-2">Device: <span id="modalDevice" class="text-gray-200 font-medium"></span></p>
-            <p class="text-gray-400 mb-4">Android Version: <span id="modalAndroidVersion" class="text-gray-200 font-medium"></span></p>
-
-            <h3 id="changelogToggle" class="text-lg lg:text-xl font-semibold mb-2 lg:mb-3 cursor-pointer hover:text-blue-400">Changelog <span class="text-sm ml-1"> (click to expand)</span></h3>
-            <div id="changelogContainer" class="changelog-container bg-gray-900 p-4 lg:p-6 rounded-md mb-4 lg:mb-6 hidden">
-                <ul id="modalChangelog" class="list-disc list-inside text-gray-300 text-base lg:text-lg"></ul>
-                <p id="changelogLoading" class="text-blue-400 text-sm mt-2 hidden">Loading changelog...</p>
-                <p id="changelogError" class="text-red-400 text-sm mt-2 hidden">Failed to load changelog. Please check the source or try again later.</p>
+            <div class="mb-4 grid gap-3 md:grid-cols-[2fr_1fr_1fr]">
+                <input type="search" id="romSearch" aria-label="Search ROMs" placeholder="Search ROMs..." class="field" autocomplete="off">
+                <select id="deviceFilter" aria-label="Filter by device" class="field">
+                    <option value="">All Devices</option>
+                </select>
+                <select id="androidVersionFilter" aria-label="Filter by Android version" class="field">
+                    <option value="">All Android Versions</option>
+                </select>
             </div>
-            <div class="flex flex-col space-y-2 lg:space-y-3">
-                <a id="modalDownload" href="#" class="text-blue-400 font-semibold hover:underline text-base lg:text-lg" target="_blank" rel="noopener noreferrer">Download ROM</a>
-                <a id="modalSource" href="#" class="text-blue-400 font-semibold hover:underline text-base lg:text-lg" target="_blank" rel="noopener noreferrer">ROM Source</a>
-                <a id="modalDeviceTree" href="#" class="text-blue-400 font-semibold hover:underline text-base lg:text-lg" target="_blank" rel="noopener noreferrer">Device Tree</a>
+            <p id="resultCount" class="mb-6 text-sm text-slate-400" aria-live="polite"></p>
+
+            <p id="noResults" role="status" class="mb-6 hidden text-center text-slate-400">No ROMs found matching your criteria.</p>
+            <div id="romsContainer" class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8"></div>
+        </section>
+    </main>
+
+    <div id="romModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+        <div class="modal-panel glass relative max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-2xl p-6 lg:max-w-2xl lg:p-10" role="dialog" aria-modal="true" aria-labelledby="modalRomName">
+            <button id="closeModal" type="button" class="absolute right-3 top-3 rounded-lg px-3 py-1 text-2xl leading-none text-slate-300 hover:bg-white/10 hover:text-white" aria-label="Close">&times;</button>
+            <h2 id="modalRomName" class="mb-4 pr-10 text-2xl font-bold lg:text-3xl"></h2>
+            <p id="modalRomDesc" class="mb-6 text-slate-300 lg:text-lg"></p>
+            <div class="mb-6 flex flex-wrap gap-2 text-sm">
+                <span class="rounded-md bg-white/5 px-3 py-1 ring-1 ring-white/10">Device: <span id="modalDevice" class="font-medium text-white"></span></span>
+                <span class="rounded-md bg-white/5 px-3 py-1 ring-1 ring-white/10">Android: <span id="modalAndroidVersion" class="font-medium text-white"></span></span>
+            </div>
+
+            <button id="changelogToggle" type="button" class="mb-3 flex w-full items-center justify-between rounded-lg bg-white/5 px-4 py-2 text-left font-semibold hover:bg-white/10" aria-expanded="false" aria-controls="changelogContainer">
+                Changelog <span class="text-sm font-normal text-slate-400">click to expand</span>
+            </button>
+            <div id="changelogContainer" class="mb-6 hidden rounded-lg bg-slate-950/70 p-4">
+                <ul id="modalChangelog" class="list-inside list-disc space-y-1 text-slate-300"></ul>
+                <p id="changelogLoading" class="hidden text-sm text-sky-300">Loading changelog...</p>
+                <p id="changelogError" class="hidden text-sm text-rose-300"></p>
+            </div>
+
+            <div class="flex flex-col gap-3 sm:flex-row">
+                <a id="modalDownload" href="#" class="btn-primary" target="_blank" rel="noopener noreferrer">Download ROM</a>
+                <a id="modalSource" href="#" class="btn-ghost" target="_blank" rel="noopener noreferrer">ROM Source</a>
+                <a id="modalDeviceTree" href="#" class="btn-ghost" target="_blank" rel="noopener noreferrer">Device Tree</a>
             </div>
         </div>
     </div>
 
-        <section id="contact" class="bg-gray-800 py-16 lg:py-24">
-        <div class="container mx-auto max-w-5xl px-4 lg:px-8 text-center">
-            <h2 class="text-3xl lg:text-5xl font-bold mb-4 lg:mb-6">Get in Touch</h2>
-            <p class="text-lg lg:text-2xl mb-6 lg:mb-8 max-w-3xl mx-auto">Have questions or need support? Reach out to us!</p>
-            <a href="https://t.me/personalbuildchat" class="text-blue-400 font-semibold hover:underline text-base lg:text-lg" target="_blank" rel="noopener noreferrer">Telegram</a>
+    <section id="contact" class="border-t border-white/10 bg-slate-900/60 px-4 py-16 text-center lg:py-24">
+        <div class="mx-auto max-w-3xl">
+            <h2 class="mb-4 text-3xl font-bold lg:text-5xl">Get in Touch</h2>
+            <p class="mb-8 text-lg text-slate-300 lg:text-xl">Have questions or need support? Reach out to us!</p>
+            <a href="https://t.me/personalbuildchat" class="btn-primary" target="_blank" rel="noopener noreferrer">Telegram</a>
         </div>
     </section>
 
-    <footer class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-4 lg:py-6 text-center">
-        <p class="text-base lg:text-lg">© <span id="year">2026</span> Saroj Nokia ROMs. All rights reserved.</p>
+    <footer class="border-t border-white/10 py-6 text-center text-slate-400">
+        <p>&copy; <span id="year">2026</span> Saroj Nokia ROMs. All rights reserved.</p>
     </footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.5.2/flowbite.min.js"></script>
-    <script>
-        // Encapsulate all JavaScript in an IIFE to prevent global variable pollution
-        (function() {
-            let romsData = [];
-
-            // DOM Elements for existing ROM display and detail modal
-            const romsContainer = document.getElementById('romsContainer');
-            const romSearch = document.getElementById('romSearch');
-            const deviceFilter = document.getElementById('deviceFilter');
-            const androidVersionFilter = document.getElementById('androidVersionFilter');
-            const noResultsMessage = document.getElementById('noResults');
-
-            const romDetailModal = document.getElementById('romModal'); // Renamed for clarity
-            const modalContent = romDetailModal.querySelector('.modal-content');
-            const closeModalBtn = document.getElementById('closeModal');
-            const changelogToggle = document.getElementById('changelogToggle');
-            const changelogContainer = document.getElementById('changelogContainer');
-            const changelogList = document.getElementById('modalChangelog');
-            const changelogLoading = document.getElementById('changelogLoading');
-            const changelogError = document.getElementById('changelogError');
-
-
-            const fallbackChangelog = [
-                'Initial release',
-                '- Unable to load full changelog',
-                '- Please check the source repository'
-            ];
-            let isChangelogLoaded = false;
-            let allDevices = new Set();
-            let allAndroidVersions = new Set();
-
-            // --- Utility Functions ---
-
-            // Escape user-supplied text before it goes into innerHTML
-            function esc(str) {
-                return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-            }
-
-            // type="url" accepts javascript: links, so only allow http(s)
-            function isHttpUrl(u) {
-                return /^https?:\/\//i.test(u);
-            }
-
-            // Function to render ROM cards
-            function renderRomCards(filteredRoms) {
-                romsContainer.innerHTML = ''; // Clear existing cards
-                if (filteredRoms.length === 0) {
-                    noResultsMessage.classList.remove('hidden');
-                    return;
-                } else {
-                    noResultsMessage.classList.add('hidden');
-                }
-
-                filteredRoms.forEach(rom => {
-                    const card = document.createElement('div');
-                    card.tabIndex = 0;
-                    card.setAttribute('role', 'button');
-                    card.classList.add('rom-card', 'bg-gray-800', 'rounded-lg', 'shadow-md', 'dark:bg-gray-800', 'dark:border-gray-700', 'cursor-pointer');
-                    card.dataset.id = rom.id; // Store ID for easy lookup
-
-                    card.innerHTML = `
-                        <div class="p-6 lg:p-8">
-                            <h3 class="text-xl lg:text-2xl font-semibold mb-3 lg:mb-4 text-white">${esc(rom.name)}</h3>
-                            <p class="text-gray-300 mb-2 text-base lg:text-lg">${esc(rom.desc)}</p>
-                            <p class="text-gray-400 text-sm">Device: ${esc(rom.device)}</p>
-                            <p class="text-gray-400 text-sm mb-4">Android: ${esc(rom.androidVersion)}</p>
-                            <span class="text-blue-400 font-semibold hover:underline text-base lg:text-lg">View Details</span>
-                        </div>
-                    `;
-                    romsContainer.appendChild(card);
-
-                    // Add event listener to the newly created card
-                    card.addEventListener('click', () => openRomModal(rom, card));
-                    card.addEventListener('keydown', (e) => {
-                        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openRomModal(rom, card); }
-                    });
-                });
-            }
-
-            // Function to populate filters
-            function populateFilters() {
-                // Clear existing options except "All"
-                deviceFilter.innerHTML = '<option value="">All Devices</option>';
-                androidVersionFilter.innerHTML = '<option value="">All Android Versions</option>';
-
-                allDevices.clear();
-                allAndroidVersions.clear();
-
-                romsData.forEach(rom => {
-                    allDevices.add(rom.device);
-                    allAndroidVersions.add(rom.androidVersion);
-                });
-
-                // Populate device filter
-                Array.from(allDevices).sort().forEach(device => { // Sort for better UX
-                    const option = document.createElement('option');
-                    option.value = device;
-                    option.textContent = device;
-                    deviceFilter.appendChild(option);
-                });
-
-                // Populate Android version filter
-                Array.from(allAndroidVersions).sort().forEach(version => { // Sort for better UX
-                    const option = document.createElement('option');
-                    option.value = version;
-                    option.textContent = version;
-                    androidVersionFilter.appendChild(option);
-                });
-            }
-
-            // Function to filter ROMs
-            function filterRoms() {
-                const searchTerm = romSearch.value.toLowerCase();
-                const selectedDevice = deviceFilter.value;
-                const selectedAndroidVersion = androidVersionFilter.value;
-
-                const filteredRoms = romsData.filter(rom => {
-                    const matchesSearch = rom.name.toLowerCase().includes(searchTerm) ||
-                                            rom.desc.toLowerCase().includes(searchTerm) ||
-                                            rom.device.toLowerCase().includes(searchTerm) ||
-                                            rom.androidVersion.toLowerCase().includes(searchTerm);
-                    const matchesDevice = selectedDevice === "" || rom.device === selectedDevice;
-                    const matchesAndroidVersion = selectedAndroidVersion === "" || rom.androidVersion === selectedAndroidVersion;
-
-                    return matchesSearch && matchesDevice && matchesAndroidVersion;
-                });
-                renderRomCards(filteredRoms);
-            }
-
-            // --- ROM Details Modal Logic ---
-
-            // Open ROM details modal
-            function openRomModal(rom, clickedCard) {
-                // Get ROM card position for animation
-                const rect = clickedCard.getBoundingClientRect();
-                    const startX = rect.left + rect.width / 2 - window.innerWidth / 2;
-                const startY = rect.top + rect.height / 2 - window.innerHeight / 2;
-
-                // Set modal starting position for animation
-                modalContent.style.setProperty('--start-x', `${startX}px`);
-                modalContent.style.setProperty('--start-y', `${startY}px`);
-
-                // Populate modal
-                document.getElementById('modalRomName').textContent = rom.name;
-                document.getElementById('modalRomDesc').textContent = rom.desc;
-                document.getElementById('modalDevice').textContent = rom.device;
-                document.getElementById('modalAndroidVersion').textContent = rom.androidVersion;
-                
-                // Set link hrefs, default to '#' if not provided to avoid broken links
-                [['modalDownload', rom.downloadUrl], ['modalSource', rom.sourceUrl], ['modalDeviceTree', rom.deviceTreeUrl]].forEach(([id, url]) => {
-                    const a = document.getElementById(id);
-                    const ok = isHttpUrl(url || '');
-                    a.href = ok ? url : '#';
-                    a.classList.toggle('hidden', !ok);
-                });
-
-                // Handle link visibility based on availability
-
-
-                // Reset changelog state
-                changelogContainer.classList.add('hidden');
-                changelogList.innerHTML = '';
-                changelogError.classList.add('hidden');
-                changelogLoading.classList.add('hidden'); // Hide loading initially
-                isChangelogLoaded = false;
-                romDetailModal.dataset.changelogUrl = isHttpUrl(rom.changelogUrl || '') ? rom.changelogUrl : '';
-
-                // Show modal
-                romDetailModal.classList.remove('hidden');
-            }
-
-            // Toggle changelog visibility and load if not already loaded
-            changelogToggle.addEventListener('click', async () => {
-                changelogContainer.classList.toggle('hidden');
-
-                if (!changelogContainer.classList.contains('hidden') && !isChangelogLoaded) {
-                    changelogList.innerHTML = ''; // Clear previous content
-                    changelogError.classList.add('hidden'); // Hide previous error
-                    changelogLoading.classList.remove('hidden'); // Show loading indicator
-
-                    const changelogUrl = romDetailModal.dataset.changelogUrl;
-
-                    if (!changelogUrl) {
-                        changelogLoading.classList.add('hidden');
-                        changelogError.classList.remove('hidden'); // Ensure error is visible
-                        changelogList.innerHTML = '';
-                        fallbackChangelog.forEach(item => {
-                            const li = document.createElement('li');
-                            li.textContent = item;
-                            changelogList.appendChild(li);
-                        });
-                        console.warn('No changelog URL provided for this ROM.');
-                        isChangelogLoaded = true; // Mark as loaded to prevent re-fetching
-                        return;
-                    }
-
-                    try {
-                        const response = await fetch(changelogUrl);
-                        if (!response.ok) throw new Error(`Failed to fetch changelog: ${response.statusText}`);
-                        const changelogText = await response.text();
-
-                        // Basic validation: Ensure no HTML/JS tags
-                        if (/[<>{}]/.test(changelogText)) {
-                            throw new Error('Invalid changelog content detected.');
-                        }
-
-                        const changelog = changelogText.split('\n').filter(item => item.trim());
-                        if (changelog.length === 0) {
-                            throw new Error('Empty changelog file or no valid entries.');
-                        }
-
-                        changelog.forEach(item => {
-                            const li = document.createElement('li');
-                            li.textContent = item;
-                            changelogList.appendChild(li);
-                        });
-                        isChangelogLoaded = true;
-                    } catch (error) {
-                        changelogList.innerHTML = ''; // Clear any partial content
-                        fallbackChangelog.forEach(item => {
-                            const li = document.createElement('li');
-                            li.textContent = item;
-                            changelogList.appendChild(li);
-                        });
-                        changelogError.classList.remove('hidden'); // Show error message
-                        console.error('Changelog fetch error:', error);
-                    } finally {
-                        changelogLoading.classList.add('hidden'); // Hide loading indicator
-                    }
-                }
-            });
-
-            // Close ROM details modal listeners
-            closeModalBtn.addEventListener('click', () => {
-                romDetailModal.classList.add('hidden');
-            });
-
-            romDetailModal.addEventListener('click', (e) => {
-                if (e.target === romDetailModal) {
-                    romDetailModal.classList.add('hidden');
-                }
-            });
-
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') {
-                    romDetailModal.classList.add('hidden');
-                }
-            });
-
-
-            // --- Initial Load ---
-            document.getElementById('year').textContent = new Date().getFullYear();
-
-            // Event listeners for search and filters
-            romSearch.addEventListener('input', filterRoms);
-            deviceFilter.addEventListener('change', filterRoms);
-            androidVersionFilter.addEventListener('change', filterRoms);
-
-            // Load ROMs from roms.json (edit that file, not this page, to add ROMs)
-            fetch('roms.json')
-                .then(res => { if (!res.ok) throw new Error(res.statusText); return res.json(); })
-                .then(data => { romsData = data; populateFilters(); renderRomCards(romsData); })
-                .catch(err => {
-                    console.error('Could not load roms.json:', err);
-                    noResultsMessage.textContent = 'Could not load the ROM list. Please try again later.';
-                    noResultsMessage.classList.remove('hidden');
-                });
-        })(); // End of IIFE
-    </script>
+    <script src="app.js" defer></script>
 </body>
 </html>
